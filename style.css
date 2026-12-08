@@ -47,7 +47,7 @@ h3 { font-size: 0.95rem; margin: 20px 0 10px; color: var(--suave); text-transfor
 .aba { display: none; }
 .aba.ativa { display: block; }
 .grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; align-items: start; }
-@media (max-width: 900px) { .grade { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .grade { grid-template-columns: minmax(0, 1fr); } }
 
 .cartao { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); padding: 20px; }
 .cartao + .cartao { margin-top: 16px; }
@@ -56,7 +56,7 @@ h3 { font-size: 0.95rem; margin: 20px 0 10px; color: var(--suave); text-transfor
 
 .linha { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .linha.tres { grid-template-columns: 1fr 1fr 1fr; }
-@media (max-width: 480px) { .linha, .linha.tres { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .linha, .linha.tres { grid-template-columns: minmax(0, 1fr); } }
 .campo { display: flex; flex-direction: column; gap: 6px; font-size: .85rem; font-weight: 600; color: var(--suave); margin-bottom: 12px; }
 .campo.largo { width: 100%; }
 .campo small { font-weight: 400; }
@@ -79,7 +79,7 @@ button, .botao-arquivo { font: inherit; font-weight: 600; font-size: .92rem; bor
 .resultado { display: flex; flex-direction: column; gap: 16px; }
 .vazio { color: var(--suave); text-align: center; padding: 40px 20px; }
 .destaque { background: var(--tinta); color: #fff; border-radius: var(--raio); padding: 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-@media (max-width: 560px) { .destaque { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .destaque { grid-template-columns: minmax(0, 1fr); } }
 .destaque .rotulo { color: #c9c4b8; font-size: .8rem; font-weight: 600; }
 .destaque .valor { font-size: 1.7rem; font-weight: 800; margin-top: 4px; }
 .destaque .principal .valor { color: var(--laranja); font-size: 2.1rem; }
@@ -106,7 +106,7 @@ tr.total td { font-weight: 800; border-bottom: 0; }
 tr.escolhido td { background: #fff7f2; }
 
 /* configurações */
-#form-config { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-items: start; }
+#form-config { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px; align-items: start; }
 #form-config .cartao + .cartao { margin-top: 0; }
 .lista-editavel .item { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 8px; margin-bottom: 8px; align-items: center; }
 .lista-editavel.dois .item { grid-template-columns: 2fr 1fr auto; }
