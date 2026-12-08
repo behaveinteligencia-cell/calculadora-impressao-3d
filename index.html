@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculadora de preço para impressão 3D</title>
+  <meta name="description" content="Descubra o custo real e o preço certo de cada peça impressa em 3D, por canal de venda. Grátis, sem cadastro, roda no navegador." />
+  <meta property="og:title" content="Calculadora de preço para impressão 3D" />
+  <meta property="og:description" content="Custo real e preço certo de cada peça, por canal de venda. Grátis e sem cadastro." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff5a1f'/%3E%3Cpath d='M9 22h14M11 18h10M13 14h6M15 10h2' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topo">
+    <div class="marca">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <h1>Calculadora de preço para impressão 3D</h1>
+        <p>Custo real e preço certo de cada peça, por canal de venda.</p>
+      </div>
+    </div>
+    <nav class="abas" role="tablist">
+      <button role="tab" data-aba="calcular" aria-selected="true">Calcular</button>
+      <button role="tab" data-aba="pecas" aria-selected="false">Minhas peças <span id="qtd-pecas" class="contador"></span></button>
+      <button role="tab" data-aba="config" aria-selected="false">Configurações</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- CALCULAR -->
+    <section id="aba-calcular" class="aba ativa">
+      <div class="grade">
+        <form id="form-peca" class="cartao" autocomplete="off">
+          <h2>Peça</h2>
+          <label class="campo largo">Nome da peça
+            <input name="nome" required placeholder="Ex.: Chaveiro coração" />
+          </label>
+          <div class="linha">
+            <label class="campo">Filamento <select name="filamento"></select></label>
+            <label class="campo">Gramas da mesa inteira <input name="gramas" inputmode="decimal" placeholder="Ex.: 48" /></label>
+          </div>
+          <div class="linha tres">
+            <label class="campo">Horas <input name="horas" inputmode="numeric" placeholder="0" /></label>
+            <label class="campo">Minutos <input name="minutos" inputmode="numeric" placeholder="0" /></label>
+            <label class="campo">Peças na mesa <input name="pecasMesa" inputmode="numeric" value="1" /></label>
+          </div>
+          <p class="dica">Use o peso e o tempo que o fatiador mostra para a mesa toda. A calculadora divide pelas peças.</p>
+
+          <h3>Trabalho e materiais</h3>
+          <div class="linha">
+            <label class="campo">Preparo da mesa (min) <input name="preparoMin" inputmode="numeric" placeholder="0" /></label>
+            <label class="campo">Acabamento por peça (min) <input name="acabamentoMin" inputmode="numeric" placeholder="0" /></label>
+          </div>
+          <div class="linha">
+            <label class="campo">Insumos por peça (R$) <input name="insumos" inputmode="decimal" placeholder="0,00" /></label>
+            <label class="campo">Embalagem por peça (R$) <input name="embalagem" inputmode="decimal" placeholder="0,00" /></label>
+          </div>
+
+          <h3>Venda</h3>
+          <div class="linha">
+            <label class="campo">Canal principal <select name="canal"></select></label>
+            <label class="campo">Seu preço (opcional, R$) <input name="precoManual" inputmode="decimal" placeholder="Vazio = recomendado" /></label>
+          </div>
+
+          <div class="acoes">
+            <button type="submit" class="primario">Salvar peça</button>
+            <button type="button" id="nova-peca" class="secundario">Nova peça</button>
+          </div>
+          <p id="aviso-salvo" class="aviso" hidden></p>
+        </form>
+
+        <div id="resultado" class="resultado"></div>
+      </div>
+    </section>
+
+    <!-- MINHAS PEÇAS -->
+    <section id="aba-pecas" class="aba">
+      <div class="cartao">
+        <div class="cabecalho-cartao">
+          <h2>Minhas peças</h2>
+          <div class="acoes">
+            <button type="button" id="exportar-csv" class="secundario">Baixar planilha (CSV)</button>
+            <button type="button" id="exportar-backup" class="secundario">Baixar backup</button>
+            <label class="secundario botao-arquivo">Restaurar backup<input type="file" id="importar-backup" accept="application/json,.json" hidden /></label>
+          </div>
+        </div>
+        <div id="lista-pecas"></div>
+      </div>
+    </section>
+
+    <!-- CONFIGURAÇÕES -->
+    <section id="aba-config" class="aba">
+      <form id="form-config" autocomplete="off"></form>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Tudo fica salvo só neste navegador. Nada é enviado para servidor nenhum.
+      <a href="https://github.com/behaveinteligencia-cell/calculadora-impressao-3d" target="_blank" rel="noopener">Código aberto no GitHub</a>.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
